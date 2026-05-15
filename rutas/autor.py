@@ -39,3 +39,12 @@ def actualizar(autor_id):
     autor.pais = datos["pais"]
     repositorio.actualizar()
     return jsonify(autor.get_diccionario()), 200
+
+@autor_bp.delete("/<int:autor_id>")
+def eliminar(autor_id):
+    autor = repositorio.obtener_por_id(autor_id)
+    if not autor:
+        return jsonify({"mensaje": "Autor no encontrado"}), 404
+
+    repositorio.eliminar(autor)
+    return jsonify({"mensaje": "Autor eliminado"}), 200
