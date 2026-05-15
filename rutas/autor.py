@@ -24,3 +24,18 @@ def crear():
 
     repositorio.crear(autor)
     return jsonify(autor.get_diccionario), 201
+
+@autor_bp.put("/<int:autor_id>")
+def actualizar(autor_id):
+    autor = repositorio.obtener_por_id(autor_id)
+    if not autor:
+        return jsonify({"mensaje": "Autor no encontrado"}), 404
+
+    datos = request.get_json()
+    if not datos or not datos.get("nombre") or not datos.get("pais"):
+        return jsonify({"mensaje": "No se encontraron datos para actualizar"}), 400
+
+    autor.nombre = datos["nombre"]
+    autor.pais = datos["pais"]
+    repositorio.actualizar()
+    return jsonify(autor.get_diccionario()), 200
