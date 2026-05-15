@@ -25,4 +25,19 @@ def crear():
 
     repositorio.crear(paper)
     return jsonify(paper.get_diccionario), 201
-    
+
+@paper_bp.put("/<int:paper_id>")
+def actualizar(paper_id):
+    paper = repositorio.obtener_por_id(paper_id)
+    if not paper:
+        return jsonify({"mensaje": "Paper no encontrado"}), 404
+
+    datos = request.get_json()
+    if not datos or not datos.get("titulo") or not datos.get("doi") or not datos.get("id_autor"):
+        return jsonify({"mensaje": "No se encontraron datos para actualizar"}), 400
+
+    paper.titulo = datos["titulo"]
+    paper.doi = datos["doi"]
+    paper.id_autor = datos["id_autor"]
+    repositorio.actualizar()
+    return jsonify(paper.get_diccionario()), 200
