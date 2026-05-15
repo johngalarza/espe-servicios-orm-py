@@ -41,3 +41,12 @@ def actualizar(paper_id):
     paper.id_autor = datos["id_autor"]
     repositorio.actualizar()
     return jsonify(paper.get_diccionario()), 200
+
+@paper_bp.delete("/<int:paper_id>")
+def eliminar(paper_id):
+    paper = repositorio.obtener_por_id(paper_id)
+    if not paper:
+        return jsonify({"mensaje": "Paper no encontrado"}), 404
+
+    repositorio.eliminar(paper)
+    return jsonify({"mensaje": "Paper eliminado"}), 200
